@@ -1,0 +1,10 @@
+# Algorithm Journal
+
+| # | Problem | Category | Idea | Time | Space | Notes |
+|---|---------|----------|------|------|-------|-------|
+| 1 | max_and_sum | array | one pass, track max and total | O(n) | O(1) | handle the empty list |
+| 2 | reverse_string | string | slice with step -1 | O(n) | O(n) | strings are immutable, so a new one is built |
+| 3 | is_palindrome | string | two pointers from both ends | O(n) | O(n) | lower() creates a new string |
+| 4 | two_sum | hashmap | store seen values, look up the missing one | O(n) | O(n) | two loops would be O(n^2) |
+| 5 | is_balanced | stack | push opening brackets, pop on closing | O(n) | O(n) | check the stack is empty at the end |
+| 6 | binary_search | search | halve the range each step (sorted list) | O(log n) | O(1) | use low <= high, not < |
