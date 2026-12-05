@@ -6,7 +6,7 @@ def binary_search(a,target):
         if a[mid]==target:
             return mid
         elif a[mid] < target :
-            low = a[mid]+1
+            low = mid+1
         else:
             high = mid -1
     return -1

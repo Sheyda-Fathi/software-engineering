@@ -1,6 +1,6 @@
 def is_balanced(s):
     '''returns True if every brackets is closed in the right way'''
-    pairs = {')':'(' , '{':'}' , '[':']' }
+    pairs = {")": "(", "]": "[", "}": "{"}
     stack = []
     for ch in s:
         if ch in "{([":
