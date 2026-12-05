@@ -5,3 +5,4 @@
 | 1 | max_and_sum | array | one pass, track max and total | O(n) | O(1) | handle the empty list |
 | 2 | reverse_string | string | slice with step -1 | O(n) | O(n) | strings are immutable, so a new one is built |
 | 3 | is_palindrome | string | two pointers from both ends | O(n) | O(n) | lower() creates a new string |
+| 4 | two_sum | hashmap | store seen values, look up the missing one | O(n) | O(n) | two loops would be O(n^2) |
