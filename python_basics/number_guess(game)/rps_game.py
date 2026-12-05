@@ -57,8 +57,8 @@ def main():
         print("hello , welcome to our game\n")
         print(40*"*")
         play_games()
-        again = input("wanna play again?(Y/n)").strip().lower()
-        if again != 'y':
+        again = input("wanna play again?(Press enter as yes , type q to quit)").strip().lower()
+        if again == 'q':
             print("well, goodbye ")
             break
 

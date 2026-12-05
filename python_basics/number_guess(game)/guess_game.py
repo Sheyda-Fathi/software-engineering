@@ -6,7 +6,7 @@ def get_number():
         try :
             user_guess = int(input("enter your guess number (between(1-100)):\n  "))
         except ValueError:
-            print(" please enter a intiger number.\n")
+            print(" please enter a integer number.\n")
             continue
         if not 1 <= user_guess <= 100:
             print("the number should be between 1 and 100\n")
@@ -44,8 +44,8 @@ def main():
         print("hello , welcome to our game\n")
         print(40*"*")
         play_game()
-        again = input("wanna play again?(Y/n)").strip().lower()
-        if again != 'y':
+        again = input("wanna play again?(Press enter as yes , type q to quit)").strip().lower()
+        if again == 'q':
             print("well, goodbye then")
             break
 
