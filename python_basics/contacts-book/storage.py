@@ -3,7 +3,7 @@ import json,os
 DATA_PATH = os.path.join(os.path.dirname(__file__),'contacts.json')
 
 def load_contacts():
-    """load tasks from json file"""
+    """load contacts from json file"""
     if not os.path.exists(DATA_PATH):
         return []
     try:
@@ -15,7 +15,7 @@ def load_contacts():
     except(json.JSONDecodeError,OSError):
         return []
 
-def save_contacts(tasks):
-    '''save the list of tasks to the json file'''
+def save_contacts(contacts):
+    '''save the contacts list to the json file'''
     with open(DATA_PATH,'w',encoding='utf-8') as f:
-        json.dump(tasks,f,ensure_ascii=False,indent=2)
+        json.dump(contacts,f,ensure_ascii=False,indent=2)
