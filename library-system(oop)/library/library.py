@@ -14,12 +14,12 @@ class Library:
         return [loan for loan in self._loans if not loan.is_returned]
 
     def add_book(self,book:Book) -> None:
-        if book in self._book:
+        if book in self._books:
             raise ValueError('this book is already in the library')
         self._books.append(book)
 
     def add_member(self,member:Member) -> None:
-        if any(m.member.id == member.member_id for m in  self._members):
+        if any(m.member_id == member.member_id for m in  self._members):
             raise ValueError(f"member id {member.member_id} already exists")
         self._members.append(member)
 
@@ -47,4 +47,4 @@ class Library:
         query = query.strip().lower()
         if not query:
             raise ValueError('search query can not be empty')
-        return [ book for book in self._book if query in book.title.lower() or query in book.author.lower()]
+        return [ book for book in self._books if query in book.title.lower() or query in book.author.lower()]
