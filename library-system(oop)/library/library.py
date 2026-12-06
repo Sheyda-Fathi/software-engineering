@@ -35,3 +35,16 @@ class Library:
         member.add_loan(loan)
         self._loans.append(loan)
         return loan
+
+    def return_book(self,loan:Loan) ->None :
+        if loan not in self._loans:
+            raise ValueError("this loan does not belong to this library")
+        loan.mark_returned()
+        loan.book.return_copy()
+        loan.member.remove_loan(loan)
+
+    def search(self,query:str) -> list[Book] :
+        query = query.strip().lower()
+        if not query:
+            raise ValueError('search query can not be empty')
+        return [ book for book in self._book if query in book.title.lower() or query in book.author.lower()]
