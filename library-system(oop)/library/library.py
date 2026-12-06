@@ -22,4 +22,16 @@ class Library:
         if any(m.member.id == member.member_id for m in  self._members):
             raise ValueError(f"member id {member.member_id} already exists")
         self._members.append(member)
-        
+
+    def borrow(self,member:Member , book:Book) -> Loan:
+        if member not in self._members:
+            raise ValueError('member is not registered yet')
+        if book not in self._books:
+            raise ValueError("book is not in library")
+        if not member.can_borrow():
+            raise LoanLimitReached(f"{member.name} has reached the loan limit")
+        book.borrow_copy()
+        loan = Loan(book,member)
+        member.add_loan(loan)
+        self._loans.append(loan)
+        return loan
