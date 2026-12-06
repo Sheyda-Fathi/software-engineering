@@ -1,0 +1,317 @@
+<mxfile host="app.diagrams.net" agent="Claude" pages="2">
+  <diagram id="class-diagram" name="Class Diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1100" math="0" shadow="0" background="#FBFAFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" value="&lt;b&gt;Library OOP System — UML Class Diagram&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;fontSize=24;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1620" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="In-memory model · Python · no database, no UI. &amp;#9670; composition (Library owns the collections) · open arrow = association · hollow triangle = inheritance" style="text;html=1;whiteSpace=wrap;align=center;fontSize=13;fontColor=#6B6B80;" vertex="1" parent="1">
+          <mxGeometry x="40" y="62" width="1620" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="Library" value="Library" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#E4D7F0;strokeColor=#9B7DB8;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="340" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="Library_a" value="+ MAX_ACTIVE_LOANS: int = 3&lt;br&gt;- _books: list[Book]&lt;br&gt;- _members: list[Member]&lt;br&gt;- _loans: list[Loan]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Library">
+          <mxGeometry y="34" width="340" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Library_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#9B7DB8;" vertex="1" parent="Library">
+          <mxGeometry y="118" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Library_m" value="+ add_book(book): None&lt;br&gt;+ add_member(member): None&lt;br&gt;+ borrow(member, book): Loan&lt;br&gt;+ return_book(loan): None&lt;br&gt;+ search(query): list[Book]&lt;br&gt;+ active_loans: list[Loan] {property}" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Library">
+          <mxGeometry y="126" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Book" value="Book" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#D6E6FA;strokeColor=#6F9BD1;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="310" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="Book_a" value="+ title: str&lt;br&gt;+ author: str&lt;br&gt;- _total_copies: int&lt;br&gt;- _available_copies: int" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Book">
+          <mxGeometry y="34" width="310" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Book_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#6F9BD1;" vertex="1" parent="Book">
+          <mxGeometry y="118" width="310" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Book_m" value="+ total_copies: int {property}&lt;br&gt;+ available_copies: int {property}&lt;br&gt;+ is_available(): bool&lt;br&gt;+ borrow_copy(): None&lt;br&gt;+ return_copy(): None&lt;br&gt;+ __str__(): str" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Book">
+          <mxGeometry y="126" width="310" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Member" value="Member" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#D9EFD8;strokeColor=#7DB57A;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="150" width="330" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Member_a" value="+ member_id: str&lt;br&gt;+ name: str&lt;br&gt;- _loans: list[Loan]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Member">
+          <mxGeometry y="34" width="330" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="Member_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#7DB57A;" vertex="1" parent="Member">
+          <mxGeometry y="100" width="330" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Member_m" value="+ active_loans: list[Loan] {property}&lt;br&gt;+ active_loan_count: int {property}&lt;br&gt;+ add_loan(loan): None&lt;br&gt;+ remove_loan(loan): None&lt;br&gt;+ __str__(): str" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Member">
+          <mxGeometry y="108" width="330" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan" value="Loan" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#FCEFC6;strokeColor=#D2AE4B;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="560" y="520" width="310" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan_a" value="+ book: Book&lt;br&gt;+ member: Member&lt;br&gt;+ loan_date: date&lt;br&gt;+ return_date: date | None" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Loan">
+          <mxGeometry y="34" width="310" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#D2AE4B;" vertex="1" parent="Loan">
+          <mxGeometry y="118" width="310" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan_m" value="+ is_returned: bool {property}&lt;br&gt;+ mark_returned(return_date=None): None&lt;br&gt;+ __str__(): str" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Loan">
+          <mxGeometry y="126" width="310" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lb" value="owns" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=open;endSize=10;startArrow=diamond;startFill=1;startSize=14;strokeColor=#9B7DB8;strokeWidth=2;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="Library" target="Book">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lb_m0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lb">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lb_m1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lb">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lm" value="registers" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;endArrow=open;endSize=10;startArrow=diamond;startFill=1;startSize=14;strokeColor=#9B7DB8;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="Library" target="Member">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="112" />
+              <mxPoint x="1165" y="112" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lm_m0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lm">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lm_m1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lm">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ll" value="records" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;endArrow=open;endSize=10;startArrow=diamond;startFill=1;startSize=14;strokeColor=#9B7DB8;strokeWidth=2;exitX=0.25;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="Library" target="Loan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="145" y="616" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ll_m0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_ll">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ll_m1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_ll">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lob" value="about" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=open;endSize=10;strokeColor=#6F9BD1;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="Loan" target="Book">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lob_m0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lob">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lob_m1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lob">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lom" value="made by" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;endArrow=open;endSize=10;strokeColor=#7DB57A;strokeWidth=2;exitX=1;exitY=0.4;entryX=0.2;entryY=1;" edge="1" parent="1" source="Loan" target="Member">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lom_m0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lom">
+          <mxGeometry x="-0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lom_m1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1;fontColor=#33333F;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_lom">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Err" value="&amp;lt;&amp;lt;exception&amp;gt;&amp;gt;&lt;br&gt;LibraryError" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=50;html=1;whiteSpace=wrap;fontSize=15;fillColor=#F7D4D1;strokeColor=#C9706B;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="520" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Err_a" value="Base class for all library errors" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err">
+          <mxGeometry y="50" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Err_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#C9706B;" vertex="1" parent="Err">
+          <mxGeometry y="80" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Err_m" value="" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err">
+          <mxGeometry y="88" width="320" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="Err0" value="&amp;lt;&amp;lt;exception&amp;gt;&amp;gt;&lt;br&gt;BookNotAvailable" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=50;html=1;whiteSpace=wrap;fontSize=15;fillColor=#F7D4D1;strokeColor=#C9706B;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="910" y="720" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Err0_a" value="raised by Book.borrow_copy()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err0">
+          <mxGeometry y="50" width="230" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Err0_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#C9706B;" vertex="1" parent="Err0">
+          <mxGeometry y="80" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Err0_m" value="" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err0">
+          <mxGeometry y="88" width="230" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err0" value="" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;endSize=12;strokeColor=#C9706B;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="Err0" target="Err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Err1" value="&amp;lt;&amp;lt;exception&amp;gt;&amp;gt;&lt;br&gt;LoanLimitReached" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=50;html=1;whiteSpace=wrap;fontSize=15;fillColor=#F7D4D1;strokeColor=#C9706B;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="720" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Err1_a" value="raised by Library.borrow()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err1">
+          <mxGeometry y="50" width="230" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Err1_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#C9706B;" vertex="1" parent="Err1">
+          <mxGeometry y="80" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Err1_m" value="" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err1">
+          <mxGeometry y="88" width="230" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err1" value="" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;endSize=12;strokeColor=#C9706B;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="Err1" target="Err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Err2" value="&amp;lt;&amp;lt;exception&amp;gt;&amp;gt;&lt;br&gt;LoanAlreadyReturned" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=50;html=1;whiteSpace=wrap;fontSize=15;fillColor=#F7D4D1;strokeColor=#C9706B;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="720" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Err2_a" value="raised by Library.return_book()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err2">
+          <mxGeometry y="50" width="230" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Err2_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#C9706B;" vertex="1" parent="Err2">
+          <mxGeometry y="80" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Err2_m" value="" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Err2">
+          <mxGeometry y="88" width="230" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err2" value="" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;endSize=12;strokeColor=#C9706B;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="Err2" target="Err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;b&gt;Business rules — where each one lives&lt;/b&gt;&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Max 3 active loans per member&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.borrow() checks member.active_loan_count against MAX_ACTIVE_LOANS &amp;#8594; LoanLimitReached&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Only available books can be borrowed&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Book.borrow_copy() &amp;#8594; BookNotAvailable&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Returning a book&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.return_book() &amp;#8594; Loan.mark_returned(), Book.return_copy(), Member.remove_loan()&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;A returned loan cannot be returned twice&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.return_book() &amp;#8594; LoanAlreadyReturned&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;No print() or input() in model classes&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;All console output lives in demo.py" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF4D6;strokeColor=#D2AE4B;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="60" y="690" width="430" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="roles" value="&lt;b&gt;Who is responsible for what&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Book&lt;/b&gt; — owns and protects its copy counts&lt;br&gt;&lt;b&gt;Member&lt;/b&gt; — knows its own active loans&lt;br&gt;&lt;b&gt;Loan&lt;/b&gt; — records one borrowing (who, what, when)&lt;br&gt;&lt;b&gt;Library&lt;/b&gt; — coordinates: validates the rules and updates all objects together" style="shape=note;whiteSpace=wrap;html=1;fillColor=#E8F3EE;strokeColor=#7DB57A;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" vertex="1" parent="1">
+          <mxGeometry x="560" y="760" width="310" height="190" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow" name="Borrow &amp; Return Flow">
+    <mxGraphModel dx="2116" dy="826" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="950" background="#FBFAFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t4" parent="1" style="text;html=1;whiteSpace=wrap;align=center;fontSize=24;fontColor=#33333F;" value="&lt;b&gt;Borrow &amp;amp; Return Flow&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="1620" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" parent="1" style="text;html=1;whiteSpace=wrap;align=center;fontSize=13;fontColor=#6B6B80;" value="Order matters: rules are checked before any state changes, so a failed borrow never leaves the objects half-updated" vertex="1">
+          <mxGeometry height="28" width="1620" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" parent="1" style="text;html=1;whiteSpace=wrap;align=center;fontSize=16;fontColor=#6C4E8C;" value="&lt;b&gt;Library.borrow(member, book)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="540" x="60" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" parent="1" style="ellipse;html=1;whiteSpace=wrap;fillColor=#E4D7F0;strokeColor=#9B7DB8;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="borrow(member, book)" vertex="1">
+          <mxGeometry height="50" width="260" x="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FCEFC6;strokeColor=#D2AE4B;fontSize=12;fontColor=#222222;strokeWidth=1.5;" value="member.active_loan_count &amp;#8805; MAX_ACTIVE_LOANS (3)?" vertex="1">
+          <mxGeometry height="100" width="300" x="180" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="b1e" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#F7D4D1;strokeColor=#C9706B;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="raise LoanLimitReached" vertex="1">
+          <mxGeometry height="70" width="230" x="600" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FCEFC6;strokeColor=#D2AE4B;fontSize=12;fontColor=#222222;strokeWidth=1.5;" value="book.available_copies == 0 ?&lt;br&gt;(inside Book.borrow_copy)" vertex="1">
+          <mxGeometry height="100" width="300" x="180" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="b2e" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#F7D4D1;strokeColor=#C9706B;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="raise BookNotAvailable" vertex="1">
+          <mxGeometry height="70" width="230" x="600" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#D6E6FA;strokeColor=#6F9BD1;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="available_copies -= 1" vertex="1">
+          <mxGeometry height="50" width="260" x="200" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#D6E6FA;strokeColor=#6F9BD1;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="loan = Loan(book, member)" vertex="1">
+          <mxGeometry height="50" width="260" x="200" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#D6E6FA;strokeColor=#6F9BD1;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="member.add_loan(loan)&lt;br&gt;library._loans.append(loan)" vertex="1">
+          <mxGeometry height="60" width="300" x="180" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" parent="1" style="ellipse;html=1;whiteSpace=wrap;fillColor=#D9EFD8;strokeColor=#7DB57A;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="return loan" vertex="1">
+          <mxGeometry height="50" width="260" x="200" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b0b1" edge="1" parent="1" source="b0" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b1b2" edge="1" parent="1" source="b1" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="b2" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b2b3" edge="1" parent="1" source="b2" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="b3" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b3b4" edge="1" parent="1" source="b3" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="b4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b4b5" edge="1" parent="1" source="b4" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="b5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b5b6" edge="1" parent="1" source="b5" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="b6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b1e" edge="1" parent="1" source="b1" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#C9706B;strokeWidth=1.5;" target="b1e" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_b2e" edge="1" parent="1" source="b2" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#C9706B;strokeWidth=1.5;" target="b2e" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" parent="1" style="text;html=1;whiteSpace=wrap;align=center;fontSize=16;fontColor=#6C4E8C;" value="&lt;b&gt;Library.return_book(loan)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="540" x="910" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" parent="1" style="ellipse;html=1;whiteSpace=wrap;fillColor=#E4D7F0;strokeColor=#9B7DB8;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="return_book(loan)" vertex="1">
+          <mxGeometry height="50" width="260" x="1050" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="1" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FCEFC6;strokeColor=#D2AE4B;fontSize=12;fontColor=#222222;strokeWidth=1.5;" value="loan.is_returned ?" vertex="1">
+          <mxGeometry height="100" width="300" x="1030" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="r1e" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#F7D4D1;strokeColor=#C9706B;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="raise LoanAlreadyReturned" vertex="1">
+          <mxGeometry height="70" width="240" x="1450" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#D6E6FA;strokeColor=#6F9BD1;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="loan.mark_returned()" vertex="1">
+          <mxGeometry height="50" width="260" x="1050" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#D6E6FA;strokeColor=#6F9BD1;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="loan.book.return_copy()" vertex="1">
+          <mxGeometry height="50" width="260" x="1050" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#D6E6FA;strokeColor=#6F9BD1;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="loan.member.remove_loan(loan)" vertex="1">
+          <mxGeometry height="50" width="280" x="1040" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" parent="1" style="ellipse;html=1;whiteSpace=wrap;fillColor=#D9EFD8;strokeColor=#7DB57A;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="done" vertex="1">
+          <mxGeometry height="50" width="260" x="1050" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="f_r0r1" edge="1" parent="1" source="r0" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="r1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_r1r2" edge="1" parent="1" source="r1" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="r2" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_r2r3" edge="1" parent="1" source="r2" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="r3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_r3r4" edge="1" parent="1" source="r3" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="r4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_r4r5" edge="1" parent="1" source="r4" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.5;" target="r5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_r1e" edge="1" parent="1" source="r1" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;strokeColor=#C9706B;strokeWidth=1.5;" target="r1e" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF4D6;strokeColor=#D2AE4B;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" value="&lt;b&gt;Why check the loan limit first?&lt;/b&gt;&lt;br&gt;Book.borrow_copy() changes the copy count. If the limit were checked after it, a rejected borrow would still use up a copy." vertex="1">
+          <mxGeometry height="110" width="420" x="880" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#E8F3EE;strokeColor=#7DB57A;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" value="&lt;b&gt;Who catches the errors?&lt;/b&gt;&lt;br&gt;Model classes only raise them. demo.py wraps calls in try/except and prints the messages." vertex="1">
+          <mxGeometry height="110" width="340" x="1330" y="780" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
