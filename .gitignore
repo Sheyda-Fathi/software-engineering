@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Databases (generated from schema.sql and seed.sql)
+*.db
+*.sqlite3
+
+# Editors and OS
+.vscode/
+.idea/
+.pytest_cache/
+Thumbs.db
+.DS_Store
