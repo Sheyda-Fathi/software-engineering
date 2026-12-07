@@ -10,3 +10,5 @@
 | 6 | binary_search | search | halve the range each step (sorted list) | O(log n) | O(1) | use low <= high, not < |
 | 7 | remove_duplicates | array | set for seen values + list to keep order | O(n) | O(n) | a set alone loses order; x in set is O(1) vs x in list O(n) |
 | 8 | merge_sorted | array | two pointers, take the smaller one each step | O(n+m) | O(n+m) | extend with the leftover of the finished list; <= keeps it stable |
+| 9 | missing_number | math | expected sum (1 to n+1) minus actual sum | O(n) | O(1) | range is 1 to n+1; formula k*(k+1)//2 with k = n+1 |
+| 10 | word_count | hashmap | split, lowercase, count in a dict | O(n) | O(k) | k = unique words; split() without args handles extra whitespace |
