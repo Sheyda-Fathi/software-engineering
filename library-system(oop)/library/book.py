@@ -20,13 +20,11 @@ class Book():
         return self._available
 
     def is_available(self) -> bool :
-        # if self._available ==0 :
-        #     raise BookNotAvailable(f"{self.title} has't any available copy")
         return self._available > 0
 
     def borrow_copy(self) -> None :
         if not self.is_available() :
-            raise BookNotAvailable(f"{self.title}  has no available copy")
+            raise BookNotAvailable(f"{self.title} has no available copy")
         self._available -=1
 
     def return_copy(self) -> None:

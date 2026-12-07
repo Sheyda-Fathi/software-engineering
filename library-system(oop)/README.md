@@ -1,9 +1,9 @@
 # Library Management System (OOP)
 
 A small in-memory library management model written in Python.
-It focuses on  object-oriented design.
+It focuses on object-oriented design.
 There is no database and no user interface.
-all console output lives in `demo.py`.
+All console output lives in `demo.py`.
 
 ## Features
 - Add books (with a number of copies) and register members
@@ -26,7 +26,7 @@ library-system(oop)/
 ├── design/
 │   ├── class-diagram.png
 │   ├── borrow-return-flow.png
-│   └── output.png
+│   ├── output.png
 │   └── complete-diagram.drawio
 ├── demo.py
 ├── README.md

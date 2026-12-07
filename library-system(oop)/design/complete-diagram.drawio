@@ -11,16 +11,16 @@
           <mxGeometry x="40" y="62" width="1620" height="28" as="geometry" />
         </mxCell>
         <mxCell id="Library" value="Library" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#E4D7F0;strokeColor=#9B7DB8;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
-          <mxGeometry x="60" y="150" width="340" height="246" as="geometry" />
+          <mxGeometry x="60" y="150" width="340" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="Library_a" value="+ MAX_ACTIVE_LOANS: int = 3&lt;br&gt;- _books: list[Book]&lt;br&gt;- _members: list[Member]&lt;br&gt;- _loans: list[Loan]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Library">
-          <mxGeometry y="34" width="340" height="84" as="geometry" />
+        <mxCell id="Library_a" value="- _books: list[Book]&lt;br&gt;- _members: list[Member]&lt;br&gt;- _loans: list[Loan]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Library">
+          <mxGeometry y="34" width="340" height="66" as="geometry" />
         </mxCell>
         <mxCell id="Library_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#9B7DB8;" vertex="1" parent="Library">
           <mxGeometry y="118" width="340" height="8" as="geometry" />
         </mxCell>
         <mxCell id="Library_m" value="+ add_book(book): None&lt;br&gt;+ add_member(member): None&lt;br&gt;+ borrow(member, book): Loan&lt;br&gt;+ return_book(loan): None&lt;br&gt;+ search(query): list[Book]&lt;br&gt;+ active_loans: list[Loan] {property}" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Library">
-          <mxGeometry y="126" width="340" height="120" as="geometry" />
+          <mxGeometry y="108" width="340" height="120" as="geometry" />
         </mxCell>
         <mxCell id="Book" value="Book" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#D6E6FA;strokeColor=#6F9BD1;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
           <mxGeometry x="560" y="150" width="310" height="246" as="geometry" />
@@ -35,16 +35,16 @@
           <mxGeometry y="126" width="310" height="120" as="geometry" />
         </mxCell>
         <mxCell id="Member" value="Member" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#D9EFD8;strokeColor=#7DB57A;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
-          <mxGeometry x="1000" y="150" width="330" height="210" as="geometry" />
+          <mxGeometry x="1000" y="150" width="330" height="246" as="geometry" />
         </mxCell>
-        <mxCell id="Member_a" value="+ member_id: str&lt;br&gt;+ name: str&lt;br&gt;- _loans: list[Loan]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Member">
-          <mxGeometry y="34" width="330" height="66" as="geometry" />
+        <mxCell id="Member_a" value="+ MAX_LOANS: int = 3&lt;br&gt;+ member_id: str&lt;br&gt;+ name: str&lt;br&gt;- _loans: list[Loan]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Member">
+          <mxGeometry y="34" width="330" height="84" as="geometry" />
         </mxCell>
         <mxCell id="Member_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#7DB57A;" vertex="1" parent="Member">
           <mxGeometry y="100" width="330" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="Member_m" value="+ active_loans: list[Loan] {property}&lt;br&gt;+ active_loan_count: int {property}&lt;br&gt;+ add_loan(loan): None&lt;br&gt;+ remove_loan(loan): None&lt;br&gt;+ __str__(): str" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Member">
-          <mxGeometry y="108" width="330" height="102" as="geometry" />
+        <mxCell id="Member_m" value="+ active_loans: list[Loan] {property}&lt;br&gt;+ active_loan_count: int {property}&lt;br&gt;+ can_borrow(): bool&lt;br&gt;+ add_loan(loan): None&lt;br&gt;+ remove_loan(loan): None&lt;br&gt;+ __str__(): str" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Member">
+          <mxGeometry y="126" width="330" height="120" as="geometry" />
         </mxCell>
         <mxCell id="Loan" value="Loan" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=34;html=1;whiteSpace=wrap;fontSize=15;fillColor=#FCEFC6;strokeColor=#D2AE4B;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=6;shadow=0;collapsible=0;fontColor=#33333F;" vertex="1" parent="1">
           <mxGeometry x="560" y="520" width="310" height="192" as="geometry" />
@@ -55,7 +55,7 @@
         <mxCell id="Loan_l" value="" style="line;strokeWidth=1;fillColor=none;html=1;strokeColor=#D2AE4B;" vertex="1" parent="Loan">
           <mxGeometry y="118" width="310" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="Loan_m" value="+ is_returned: bool {property}&lt;br&gt;+ mark_returned(return_date=None): None&lt;br&gt;+ __str__(): str" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Loan">
+        <mxCell id="Loan_m" value="+ is_returned: bool {property}&lt;br&gt;+ mark_returned(): None&lt;br&gt;+ __str__(): str" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingRight=6;spacingTop=4;overflow=hidden;whiteSpace=wrap;fontSize=12;fontFamily=Courier New;fontColor=#222222;" vertex="1" parent="Loan">
           <mxGeometry y="126" width="310" height="66" as="geometry" />
         </mxCell>
         <mxCell id="e_lb" value="owns" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;endArrow=open;endSize=10;startArrow=diamond;startFill=1;startSize=14;strokeColor=#9B7DB8;strokeWidth=2;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="Library" target="Book">
@@ -189,10 +189,10 @@
         <mxCell id="e_err2" value="" style="html=1;rounded=0;fontSize=12;fontColor=#444444;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;endSize=12;strokeColor=#C9706B;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="Err2" target="Err">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="rules" value="&lt;b&gt;Business rules — where each one lives&lt;/b&gt;&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Max 3 active loans per member&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.borrow() checks member.active_loan_count against MAX_ACTIVE_LOANS &amp;#8594; LoanLimitReached&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Only available books can be borrowed&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Book.borrow_copy() &amp;#8594; BookNotAvailable&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Returning a book&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.return_book() &amp;#8594; Loan.mark_returned(), Book.return_copy(), Member.remove_loan()&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;A returned loan cannot be returned twice&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.return_book() &amp;#8594; LoanAlreadyReturned&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;No print() or input() in model classes&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;All console output lives in demo.py" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF4D6;strokeColor=#D2AE4B;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" vertex="1" parent="1">
+        <mxCell id="rules" value="&lt;b&gt;Business rules — where each one lives&lt;/b&gt;&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Max 3 active loans per member&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.borrow() asks member.can_borrow() (limit MAX_LOANS = 3 lives in Member) &amp;#8594; LoanLimitReached&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Only available books can be borrowed&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Book.borrow_copy() &amp;#8594; BookNotAvailable&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;Returning a book&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.return_book() &amp;#8594; Loan.mark_returned(), Book.return_copy(), Member.remove_loan()&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;A returned loan cannot be returned twice&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Library.return_book() &amp;#8594; LoanAlreadyReturned&lt;br&gt;&lt;br&gt;&amp;#8226; &lt;b&gt;No print() or input() in model classes&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;All console output lives in demo.py" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF4D6;strokeColor=#D2AE4B;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" vertex="1" parent="1">
           <mxGeometry x="60" y="690" width="430" height="330" as="geometry" />
         </mxCell>
-        <mxCell id="roles" value="&lt;b&gt;Who is responsible for what&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Book&lt;/b&gt; — owns and protects its copy counts&lt;br&gt;&lt;b&gt;Member&lt;/b&gt; — knows its own active loans&lt;br&gt;&lt;b&gt;Loan&lt;/b&gt; — records one borrowing (who, what, when)&lt;br&gt;&lt;b&gt;Library&lt;/b&gt; — coordinates: validates the rules and updates all objects together" style="shape=note;whiteSpace=wrap;html=1;fillColor=#E8F3EE;strokeColor=#7DB57A;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" vertex="1" parent="1">
+        <mxCell id="roles" value="&lt;b&gt;Who is responsible for what&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Book&lt;/b&gt; — owns and protects its copy counts&lt;br&gt;&lt;b&gt;Member&lt;/b&gt; — knows its own active loans and the loan limit&lt;br&gt;&lt;b&gt;Loan&lt;/b&gt; — records one borrowing (who, what, when)&lt;br&gt;&lt;b&gt;Library&lt;/b&gt; — coordinates: validates the rules and updates all objects together" style="shape=note;whiteSpace=wrap;html=1;fillColor=#E8F3EE;strokeColor=#7DB57A;size=18;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=10;fontSize=12;fontColor=#33333F;" vertex="1" parent="1">
           <mxGeometry x="560" y="760" width="310" height="190" as="geometry" />
         </mxCell>
       </root>
@@ -215,7 +215,7 @@
         <mxCell id="b0" parent="1" style="ellipse;html=1;whiteSpace=wrap;fillColor=#E4D7F0;strokeColor=#9B7DB8;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="borrow(member, book)" vertex="1">
           <mxGeometry height="50" width="260" x="200" y="150" as="geometry" />
         </mxCell>
-        <mxCell id="b1" parent="1" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FCEFC6;strokeColor=#D2AE4B;fontSize=12;fontColor=#222222;strokeWidth=1.5;" value="member.active_loan_count &amp;#8805; MAX_ACTIVE_LOANS (3)?" vertex="1">
+        <mxCell id="b1" parent="1" style="rhombus;html=1;whiteSpace=wrap;fillColor=#FCEFC6;strokeColor=#D2AE4B;fontSize=12;fontColor=#222222;strokeWidth=1.5;" value="not member.can_borrow() ? (limit: 3 loans)" vertex="1">
           <mxGeometry height="100" width="300" x="180" y="240" as="geometry" />
         </mxCell>
         <mxCell id="b1e" parent="1" style="rounded=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#F7D4D1;strokeColor=#C9706B;fontSize=13;fontColor=#222222;strokeWidth=1.5;" value="raise LoanLimitReached" vertex="1">
