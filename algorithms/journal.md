@@ -12,3 +12,5 @@
 | 8 | merge_sorted | array | two pointers, take the smaller one each step | O(n+m) | O(n+m) | extend with the leftover of the finished list; <= keeps it stable |
 | 9 | missing_number | math | expected sum (1 to n+1) minus actual sum | O(n) | O(1) | range is 1 to n+1; formula k*(k+1)//2 with k = n+1 |
 | 10 | word_count | hashmap | split, lowercase, count in a dict | O(n) | O(k) | k = unique words; split() without args handles extra whitespace |
+| 11 | anagram | hashmap | count chars in a dict, consume it on the second word | O(n) | O(k) | early exit on length; get(w, 0) avoids KeyError |
+| 12 | first_unique_char | hashmap | count all chars, then scan the string again for count == 1 | O(n) | O(k) | do not sort the dict; two passes over the string is O(n) |
