@@ -26,7 +26,7 @@ library-database/
 ├── queries.sql
 ├── indexes.sql
 ├── run_queries.py
-├── library-database-er-diagram
+├── library-database-er-diagram.png
 └── README.md
 ```
 The SQLite database file (`library.db`) is generated locally and is not included in version control.
@@ -69,10 +69,10 @@ PRAGMA foreign_keys = ON;
 The database includes sample records for:
 | Table | Number of Records |
 |---|---:|
-| Authors | 5 |
+| Authors | 6 |
 | Books | 8 |
 | Members | 5 |
-| Loans | 8 |
+| Loans | 9 |
 
 The sample data includes both active and returned loans.
 

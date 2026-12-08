@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import date, timedelta
-DB_NAME = 'library.db'
+from pathlib import Path
+DB_NAME = Path(__file__).parent / "library.db"
 
 def get_connection():
     conn=sqlite3.connect(DB_NAME)

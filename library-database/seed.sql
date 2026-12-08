@@ -7,7 +7,8 @@ INSERT INTO authors (id, name) VALUES
 (2, 'Eric Matthes'),
 (3, 'Abraham Silberschatz'),
 (4, 'Thomas H. Cormen'),
-(5, 'Ian Goodfellow');
+(5, 'Ian Goodfellow'),
+(6, 'Martin Fowler');
 
 -- Books
 INSERT INTO books
@@ -17,7 +18,7 @@ VALUES
 (2, 'Python Crash Course', 2, 3, 2),
 (3, 'Database System Concepts', 3, 2, 1),
 (4, 'Introduction to Algorithms', 4, 5, 5),
-(5, 'Deep Learning', 5, 3, 3),
+(5, 'Deep Learning', 5, 3, 2),
 (6, 'Design Patterns', 1, 2, 2),
 (7, 'SQL Cookbook', 3, 4, 3),
 (8, 'The Pragmatic Programmer', 1, 3, 3);
@@ -41,4 +42,5 @@ VALUES
 (5, 3, 4, '2026-12-02', '2026-12-16', NULL),
 (6, 7, 5, '2026-12-03', '2026-12-17', NULL),
 (7, 4, 2, '2026-09-01', '2026-09-15', '2026-09-10'),
-(8, 2, 3, '2026-10-05', '2026-10-19', '2026-10-18');
+(8, 2, 3, '2026-10-05', '2026-10-19', '2026-10-18'),
+(9, 5, 5, '2026-11-10', '2026-11-24', NULL);

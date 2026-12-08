@@ -31,10 +31,10 @@ FROM books
 GROUP BY author_id;
 
 -- 7. HAVING
-SELECT author_id,COUNT(id) AS book_count
+SELECT author_id, COUNT(id) AS book_count
 FROM books
 GROUP BY author_id
-HAVING book_count >1;
+HAVING COUNT(id) > 1;
 
 -- 8. Aggregate Functions
 SELECT AVG(copies_total) AS average_copies
