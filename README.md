@@ -5,11 +5,13 @@ Every project lives in its own folder and is built with a feature-branch and pul
 
 ## Projects
 
-| Folder | Phase | Description |
+
+| # | Folder | Description |
 | --- | --- | --- |
-| [python_basics](python_basics/) | 1 | Command-line programs: contacts book, to-do list, number guessing game |
-| [algorithms](algorithms/) | 2 | Algorithm practice journal with problems and notes |
-| [library-system(oop)](library-system%28oop%29/) | 3 | In-memory library model with classes, custom exceptions, and design diagrams |
+| 1 | [python_basics](python_basics/) | Command-line programs: contacts book, to-do list, number guessing game |
+| 2 | [algorithms](algorithms/) | Algorithm practice journal with problems and notes |
+| 3 | [library-system(oop)](library-system%28oop%29/) | In-memory library model with classes, custom exceptions, and design diagrams |
+| 4 | [library-database](library-database/) | SQLite database for a library: schema, queries, indexes, and safe Python access |
 
 ## Requirements
 
