@@ -14,3 +14,5 @@
 | 10 | word_count | hashmap | split, lowercase, count in a dict | O(n) | O(k) | k = unique words; split() without args handles extra whitespace |
 | 11 | anagram | hashmap | count chars in a dict, consume it on the second word | O(n) | O(k) | early exit on length; get(w, 0) avoids KeyError |
 | 12 | first_unique_char | hashmap | count all chars, then scan the string again for count == 1 | O(n) | O(k) | do not sort the dict; two passes over the string is O(n) |
+| 13 | has_duplicate | hashset | add to a set, return True on first repeat | O(n) | O(n) | early exit beats len(set) != len(nums) |
+| 14 | intersection | hashset | set both lists and use & (set intersection) | O(n+m) | O(n+m) | x in list is O(m); set + & makes it linear in one line |
