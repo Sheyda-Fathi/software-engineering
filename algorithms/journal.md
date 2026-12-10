@@ -16,3 +16,5 @@
 | 12 | first_unique_char | hashmap | count all chars, then scan the string again for count == 1 | O(n) | O(k) | do not sort the dict; two passes over the string is O(n) |
 | 13 | has_duplicate | hashset | add to a set, return True on first repeat | O(n) | O(n) | early exit beats len(set) != len(nums) |
 | 14 | intersection | hashset | set both lists and use & (set intersection) | O(n+m) | O(n+m) | x in list is O(m); set + & makes it linear in one line |
+| 15 | group_anagrams | hashmap | key = sorted word, dict of lists | O(n*k log k) | O(n*k) | "".join(sorted(w)) makes a hashable key; dict maps each sorted form to its group |
+| 16 | most_frequent | hashmap | count with dict, then max(counts, key=counts.get) | O(n) | O(k) | handle empty list first; max on empty dict raises ValueError |
