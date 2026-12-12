@@ -18,3 +18,7 @@
 | 14 | intersection | hashset | set both lists and use & (set intersection) | O(n+m) | O(n+m) | x in list is O(m); set + & makes it linear in one line |
 | 15 | group_anagrams | hashmap | key = sorted word, dict of lists | O(n*k log k) | O(n*k) | "".join(sorted(w)) makes a hashable key; dict maps each sorted form to its group |
 | 16 | most_frequent | hashmap | count with dict, then max(counts, key=counts.get) | O(n) | O(k) | handle empty list first; max on empty dict raises ValueError |
+| 17 | longest_unique_substring | sliding window | two pointers + set, shrink from left on repeat | O(n) | O(k) | use `while` (not `if`) to shrink; each char enters/exits once |
+| 18 | isomorphic | hashmap | two dicts for a one-to-one mapping in both directions | O(n) | O(k) | one dict is not enough: "ab" vs "aa" passes it |
+| 19 | stack | stack | list, append/pop from the end | O(1) per op | O(n) | pop() from the end is O(1); pop(0) is O(n) |
+| 20 | queue | queue | collections.deque, append/popleft | O(1) per op | O(n) | deque.popleft() is O(1); list.pop(0) is O(n) |
