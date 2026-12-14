@@ -24,3 +24,5 @@
 | 20 | queue | queue | collections.deque, append/popleft | O(1) per op | O(n) | deque.popleft() is O(1); list.pop(0) is O(n) |
 | 21 | min_stack | stack | auxiliary stack tracking the running minimum | O(1) per op | O(n) | use `<=` (not `<`) so equal values both go in min_stack |
 | 22 | factorial | recursion | n! = n × (n-1)!, base case 0! = 1 | O(n) | O(n) | base case must be n == 0 |
+| 23 | fibonacci | recursion | recursion + memoization with a dict | O(n) | O(n) | memo=None (not memo={}) to avoid shared-default bug; without memo it's O(2^n) |
+| 24 | power | recursion | fast exponentiation: halve exp each step | O(log exp) | O(log exp) | even exp → half*half; odd exp → base * power(base, exp-1) |
