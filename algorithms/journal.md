@@ -26,3 +26,5 @@
 | 22 | factorial | recursion | n! = n × (n-1)!, base case 0! = 1 | O(n) | O(n) | base case must be n == 0 |
 | 23 | fibonacci | recursion | recursion + memoization with a dict | O(n) | O(n) | memo=None (not memo={}) to avoid shared-default bug; without memo it's O(2^n) |
 | 24 | power | recursion | fast exponentiation: halve exp each step | O(log exp) | O(log exp) | even exp → half*half; odd exp → base * power(base, exp-1) |
+| 25 | palindrome_recursive | recursion | two ends: compare first/last, recurse on inner | O(n) | O(n) | base case len(s) <= 1; s[1:-1] drops both ends |
+| 26 | subsets | backtracking | include-or-skip each element; copy current when recording | O(n · 2^n) | O(n · 2^n) | current.copy() on append; current.pop() after the recursive call |
