@@ -28,3 +28,7 @@
 | 24 | power | recursion | fast exponentiation: halve exp each step | O(log exp) | O(log exp) | even exp → half*half; odd exp → base * power(base, exp-1) |
 | 25 | palindrome_recursive | recursion | two ends: compare first/last, recurse on inner | O(n) | O(n) | base case len(s) <= 1; s[1:-1] drops both ends |
 | 26 | subsets | backtracking | include-or-skip each element; copy current when recording | O(n · 2^n) | O(n · 2^n) | current.copy() on append; current.pop() after the recursive call |
+| 27 | bubble_sort | sorting | compare adjacent pairs, swap if out of order | O(n^2) | O(1) | break early if a pass makes no swaps; inner loop to n-i-1 |
+| 28 | merge_sort | sorting | split in half, sort recursively, merge with two pointers | O(n log n) | O(n) | base case len <= 1; merge is the same two-pointer algorithm as problem #5 |
+| 29 | first_last_position | search | two binary searches: one goes left, one goes right | O(log n) | O(1) | don't break on arr[mid]==target; save result and keep going |
+| 30 | tree_depth | tree | recursion: 1 + max(depth(left), depth(right)) | O(n) | O(h) | base case None → 0; use max, not min; +1 for the node itself |
