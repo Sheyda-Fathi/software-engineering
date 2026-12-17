@@ -2,11 +2,18 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from app import models, schemas
+from app.auth import get_current_user
 from app.database import get_db
 
 router = APIRouter(prefix="/books", tags=["books"])
 
-@router.post("", response_model=schemas.BookOut, status_code=201)
+
+@router.post(
+    "",
+    response_model=schemas.BookOut,
+    status_code=201,
+    dependencies=[Depends(get_current_user)],
+)
 def create_book(data: schemas.BookCreate, db: Session = Depends(get_db)):
     if db.get(models.Author, data.author_id) is None:
         raise HTTPException(status_code=404, detail="Author not found")
@@ -33,7 +40,11 @@ def get_book(book_id: int, db: Session = Depends(get_db)):
     return book
 
 
-@router.put("/{book_id}", response_model=schemas.BookOut)
+@router.put(
+    "/{book_id}",
+    response_model=schemas.BookOut,
+    dependencies=[Depends(get_current_user)],
+)
 def update_book(book_id: int, data: schemas.BookCreate, db: Session = Depends(get_db)):
     book = db.get(models.Book, book_id)
     if book is None:
@@ -48,7 +59,11 @@ def update_book(book_id: int, data: schemas.BookCreate, db: Session = Depends(ge
     return book
 
 
-@router.delete("/{book_id}", status_code=204)
+@router.delete(
+    "/{book_id}",
+    status_code=204,
+    dependencies=[Depends(get_current_user)],
+)
 def delete_book(book_id: int, db: Session = Depends(get_db)):
     book = db.get(models.Book, book_id)
     if book is None:
