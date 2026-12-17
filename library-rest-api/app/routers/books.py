@@ -18,8 +18,11 @@ def create_book(data: schemas.BookCreate, db: Session = Depends(get_db)):
 
 
 @router.get("", response_model=list[schemas.BookOut])
-def list_books(db: Session = Depends(get_db)):
-    return db.scalars(select(models.Book).order_by(models.Book.id)).all()
+def list_books(q: str | None = None, db: Session = Depends(get_db)):
+    stmt = select(models.Book).order_by(models.Book.id)
+    if q:
+        stmt = stmt.where(models.Book.title.ilike(f"%{q}%"))
+    return db.scalars(stmt).all()
 
 
 @router.get("/{book_id}", response_model=schemas.BookOut)
