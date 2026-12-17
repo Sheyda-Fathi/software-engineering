@@ -20,3 +20,35 @@ def create_book(data: schemas.BookCreate, db: Session = Depends(get_db)):
 @router.get("", response_model=list[schemas.BookOut])
 def list_books(db: Session = Depends(get_db)):
     return db.scalars(select(models.Book).order_by(models.Book.id)).all()
+
+
+@router.get("/{book_id}", response_model=schemas.BookOut)
+def get_book(book_id: int, db: Session = Depends(get_db)):
+    book = db.get(models.Book, book_id)
+    if book is None:
+        raise HTTPException(status_code=404, detail="Book not found")
+    return book
+
+
+@router.put("/{book_id}", response_model=schemas.BookOut)
+def update_book(book_id: int, data: schemas.BookCreate, db: Session = Depends(get_db)):
+    book = db.get(models.Book, book_id)
+    if book is None:
+        raise HTTPException(status_code=404, detail="Book not found")
+    if db.get(models.Author, data.author_id) is None:
+        raise HTTPException(status_code=404, detail="Author not found")
+    book.title = data.title
+    book.author_id = data.author_id
+    book.copies = data.copies
+    db.commit()
+    db.refresh(book)
+    return book
+
+
+@router.delete("/{book_id}", status_code=204)
+def delete_book(book_id: int, db: Session = Depends(get_db)):
+    book = db.get(models.Book, book_id)
+    if book is None:
+        raise HTTPException(status_code=404, detail="Book not found")
+    db.delete(book)
+    db.commit()
