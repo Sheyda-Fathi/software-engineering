@@ -1,3 +1,4 @@
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 class AuthorCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
@@ -29,3 +30,13 @@ class UserOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str
+    
+class LoanCreate(BaseModel):
+    book_id: int
+
+class LoanOut(BaseModel):
+    id: int
+    book: BookOut
+    borrowed_at: datetime
+    returned_at: datetime | None
+    model_config = ConfigDict(from_attributes=True)
