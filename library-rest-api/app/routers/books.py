@@ -51,6 +51,9 @@ def update_book(book_id: int, data: schemas.BookCreate, db: Session = Depends(ge
         raise HTTPException(status_code=404, detail="Book not found")
     if db.get(models.Author, data.author_id) is None:
         raise HTTPException(status_code=404, detail="Author not found")
+    active_loans = len([loan for loan in book.loans if loan.returned_at is None])
+    if data.copies < active_loans:
+        raise HTTPException(status_code=409, detail="Copies cannot be less than active loans")
     book.title = data.title
     book.author_id = data.author_id
     book.copies = data.copies
@@ -68,5 +71,7 @@ def delete_book(book_id: int, db: Session = Depends(get_db)):
     book = db.get(models.Book, book_id)
     if book is None:
         raise HTTPException(status_code=404, detail="Book not found")
+    if book.loans:
+        raise HTTPException(status_code=409, detail="Book has loan history")
     db.delete(book)
     db.commit()
