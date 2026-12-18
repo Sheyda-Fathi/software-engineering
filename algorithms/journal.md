@@ -32,3 +32,5 @@
 | 28 | merge_sort | sorting | split in half, sort recursively, merge with two pointers | O(n log n) | O(n) | base case len <= 1; merge is the same two-pointer algorithm as problem #5 |
 | 29 | first_last_position | search | two binary searches: one goes left, one goes right | O(log n) | O(1) | don't break on arr[mid]==target; save result and keep going |
 | 30 | tree_depth | tree | recursion: 1 + max(depth(left), depth(right)) | O(n) | O(h) | base case None → 0; use max, not min; +1 for the node itself |
+| 31 | inorder_traversal | tree | recursion: left, node, right | O(n) | O(h) | in a BST, inorder gives sorted order |
+| 32 | bfs | graph | deque queue + visited set, level by level | O(V + E) | O(V) | deque.popleft() is O(1); add to visited before enqueue |
