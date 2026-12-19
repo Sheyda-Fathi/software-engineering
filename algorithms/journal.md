@@ -34,3 +34,5 @@
 | 30 | tree_depth | tree | recursion: 1 + max(depth(left), depth(right)) | O(n) | O(h) | base case None → 0; use max, not min; +1 for the node itself |
 | 31 | inorder_traversal | tree | recursion: left, node, right | O(n) | O(h) | in a BST, inorder gives sorted order |
 | 32 | bfs | graph | deque queue + visited set, level by level | O(V + E) | O(V) | deque.popleft() is O(1); add to visited before enqueue |
+| 33 | dfs | graph | recursion + visited set, go deep before backtracking | O(V + E) | O(V) | add to visited before recursing; same as BFS but with recursion instead of a queue |
+| 34 | count_vowels | string | set of vowels + sum over lowercased chars | O(n) | O(1) | lower() handles case; set membership is O(1) |
