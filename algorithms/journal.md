@@ -36,3 +36,5 @@
 | 32 | bfs | graph | deque queue + visited set, level by level | O(V + E) | O(V) | deque.popleft() is O(1); add to visited before enqueue |
 | 33 | dfs | graph | recursion + visited set, go deep before backtracking | O(V + E) | O(V) | add to visited before recursing; same as BFS but with recursion instead of a queue |
 | 34 | count_vowels | string | set of vowels + sum over lowercased chars | O(n) | O(1) | lower() handles case; set membership is O(1) |
+| 35 | second_largest | array | one pass: track largest and second largest distinct | O(n) | O(1) | ignore duplicates; n != largest before updating second |
+| 36 | remove_element | array | two pointers: read scans, write marks the kept prefix | O(n) | O(1) | in place, keep order; return the new length k |
