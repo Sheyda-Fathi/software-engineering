@@ -38,3 +38,5 @@
 | 34 | count_vowels | string | set of vowels + sum over lowercased chars | O(n) | O(1) | lower() handles case; set membership is O(1) |
 | 35 | second_largest | array | one pass: track largest and second largest distinct | O(n) | O(1) | ignore duplicates; n != largest before updating second |
 | 36 | remove_element | array | two pointers: read scans, write marks the kept prefix | O(n) | O(1) | in place, keep order; return the new length k |
+| 37 | rotate_list | array | k %= len; slice last k + first n-k | O(n) | O(n) | handle empty list first (k % 0 raises); k=0 returns a copy |
+| 38 | digit_sum | recursion | n % 10 + digit_sum(n // 10), base case 0 | O(log n) | O(log n) | no str(), no loop; depth = number of digits |
