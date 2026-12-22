@@ -40,3 +40,5 @@
 | 36 | remove_element | array | two pointers: read scans, write marks the kept prefix | O(n) | O(1) | in place, keep order; return the new length k |
 | 37 | rotate_list | array | k %= len; slice last k + first n-k | O(n) | O(n) | handle empty list first (k % 0 raises); k=0 returns a copy |
 | 38 | digit_sum | recursion | n % 10 + digit_sum(n // 10), base case 0 | O(log n) | O(log n) | no str(), no loop; depth = number of digits |
+| 39 | selection_sort | sorting | find the min in the unsorted part, swap with its first slot | O(n^2) | O(1) | fewer swaps than bubble (O(n) vs O(n^2)); not stable |
+| 40 | integer_sqrt | search | binary search on [0, n]: mid*mid <= n → go right | O(log n) | O(1) | no math.sqrt; save result=mid, not just move low |
