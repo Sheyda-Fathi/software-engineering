@@ -42,3 +42,5 @@
 | 38 | digit_sum | recursion | n % 10 + digit_sum(n // 10), base case 0 | O(log n) | O(log n) | no str(), no loop; depth = number of digits |
 | 39 | selection_sort | sorting | find the min in the unsorted part, swap with its first slot | O(n^2) | O(1) | fewer swaps than bubble (O(n) vs O(n^2)); not stable |
 | 40 | integer_sqrt | search | binary search on [0, n]: mid*mid <= n → go right | O(log n) | O(1) | no math.sqrt; save result=mid, not just move low |
+| 41 | eval_postfix | stack | push numbers, pop two on operators (right first) | O(n) | O(n) | first pop is right operand; int(left/right) truncates toward zero, not // |
+| 42 | simplify_path | stack | split on '/', pop on '..', push dirs, join with '/' | O(n) | O(n) | guard `if stack` before pop; empty part and '.' are ignored |
