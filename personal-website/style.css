@@ -1,0 +1,281 @@
+/* ---------- colors ---------- */
+:root
+{
+  --bg: #ddd3ee;
+  --box: #fffdff;
+  --text: #2f2745;
+  --heading: #5b3f8c;
+  --link: #365f9e;
+  --pink: #ffe7f1;
+  --purple: #eee7ff;
+  --blue: #e6f2ff;
+  --shadow: 0 10px 25px rgba(91, 63, 140, 0.22);
+}
+
+:root
+{ --pink-line: #f4a9ca;
+    --purple-line: #bda6f2;
+    --blue-line: #9cc7f2;
+}
+
+body.dark
+{
+  --bg: #1e1b2e;
+  --box: #2a2640;
+  --text: #ece9f7;
+  --heading: #d8ccff;
+  --link: #a8d0ff;
+  --pink: #3b2f46;
+  --purple: #352f52;
+  --blue: #2d3550;
+  --pink-line: #e7a3c4;
+  --purple-line: #b4a0ee;
+  --blue-line: #93bdec;
+  --shadow: 0 10px 25px rgba(10, 8, 22, 0.4);
+}
+
+/* ---------- base ---------- */
+*
+{
+    box-sizing: border-box;
+}
+
+html
+{
+    scroll-behavior: smooth;
+}
+
+body
+{
+  margin: 0;
+  padding: 24px 12px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Times New Roman", "B Nazanin", serif;
+  font-size: 18px;
+  line-height: 1.8;
+}
+.page
+{
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+p
+{
+    margin: 6px 0;
+}
+
+a
+{
+    color: var(--link);
+    overflow-wrap: anywhere;
+}
+
+#theme-toggle
+{
+  display: block;
+  margin: 0 0 12px;
+  margin-inline-start: auto;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--box);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ---------- header ---------- */
+header
+{
+  padding: 32px 20px;
+  text-align: center;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+  box-shadow: var(--shadow);
+}
+
+h1
+{
+    margin: 0;
+    font-size: 2.6rem;
+    color: var(--heading);
+}
+
+nav
+{ display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+nav a
+{
+  padding: 2px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  background: var(--box);
+  color: var(--heading);
+  box-shadow: 0 3px 8px rgba(91, 63, 140, 0.2);
+  transition: transform 0.2s;
+}
+
+nav a:hover { transform: translateY(-2px); }
+
+/* ---------- section boxes ---------- */
+section
+{
+  margin-top: 22px;
+  padding: 18px 26px;
+  border-radius: 20px;
+  background: var(--box);
+  box-shadow: var(--shadow);
+  border-top: 6px solid var(--purple-line);
+}
+
+#about, #education
+{
+    border-top-color: var(--pink-line);
+}
+
+#projects, #research
+{
+    border-top-color: var(--blue-line);
+}
+
+h2
+{ margin: 0;
+    font-size: 1.4rem;
+    color: var(--heading);
+}
+
+h2 button
+{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h2 button::after
+{
+  content: "−";
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+
+section.closed h2 button::after { content: "+"; }
+
+section.closed > :not(h2) { display: none !important; }
+
+h2 + *
+{
+    margin-top: 14px;
+}
+
+h3
+{
+    margin: 12px 0 2px;
+    font-size: 1.1rem;
+    color: var(--heading);
+}
+
+/* ---------- skills ---------- */
+#skills ul
+{
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+#skills li
+{
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--purple);
+  border-inline-start: 6px solid var(--purple-line);
+  transition: transform 0.2s;
+}
+
+#skills li:nth-child(3n + 1)
+{
+    background: var(--pink);
+    border-color: var(--pink-line);
+}
+
+#skills li:nth-child(3n)
+{
+    background: var(--blue);
+    border-color: var(--blue-line);
+}
+
+#skills li:hover
+{
+    transform: translateX(-4px);
+}
+
+/* ---------- project cards ---------- */
+article
+{
+  margin-top: 18px;
+  padding: 10px 20px 14px;
+  border-radius: 18px;
+  background: var(--pink);
+  box-shadow: 0 6px 16px rgba(91, 63, 140, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article:nth-of-type(2)
+    {
+    background: var(--purple);
+    }
+
+article:nth-of-type(3)
+    {
+        background: var(--blue);
+    }
+
+article:hover
+{
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+ul
+{
+    padding-inline-start: 24px;
+}
+
+@media (max-width: 600px)
+{
+    body
+    {
+        padding: 12px 8px;
+        font-size: 16px;
+    }
+
+    h1
+    {
+    font-size: 2rem;
+    }
+
+    section
+    {
+        padding: 14px 16px;
+    }
+}
