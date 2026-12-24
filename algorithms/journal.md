@@ -44,3 +44,5 @@
 | 40 | integer_sqrt | search | binary search on [0, n]: mid*mid <= n → go right | O(log n) | O(1) | no math.sqrt; save result=mid, not just move low |
 | 41 | eval_postfix | stack | push numbers, pop two on operators (right first) | O(n) | O(n) | first pop is right operand; int(left/right) truncates toward zero, not // |
 | 42 | simplify_path | stack | split on '/', pop on '..', push dirs, join with '/' | O(n) | O(n) | guard `if stack` before pop; empty part and '.' are ignored |
+| 43 | queue_two_stacks | queue | in_stack for pushes, out_stack for pops; transfer when out is empty | O(1) amortized | O(n) | transfer reverses order so the oldest ends up on top; only transfer when out_stack is empty |
+| 44 | min_remove_to_make_valid | stack | stack of '(' indices, set of indices to remove | O(n) | O(n) | unmatched ')' marked immediately; leftover '(' marked at the end; join unmarked chars |
