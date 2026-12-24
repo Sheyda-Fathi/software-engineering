@@ -46,3 +46,5 @@
 | 42 | simplify_path | stack | split on '/', pop on '..', push dirs, join with '/' | O(n) | O(n) | guard `if stack` before pop; empty part and '.' are ignored |
 | 43 | queue_two_stacks | queue | in_stack for pushes, out_stack for pops; transfer when out is empty | O(1) amortized | O(n) | transfer reverses order so the oldest ends up on top; only transfer when out_stack is empty |
 | 44 | min_remove_to_make_valid | stack | stack of '(' indices, set of indices to remove | O(n) | O(n) | unmatched ')' marked immediately; leftover '(' marked at the end; join unmarked chars |
+| 45 | permutations | backtracking | try each unused element, recurse, undo | O(n · n!) | O(n · n!) | copy current on append; reset used[i] after the recursive call |
+| 46 | hanoi | recursion | move n-1 to spare, move largest, move n-1 to target | O(2^n) | O(n) | base case n == 0; use extend (not append) for the sub-results |
