@@ -1,0 +1,4 @@
+body { font-family: sans-serif; max-width: 600px; margin: 32px auto; padding: 0 12px; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin-bottom: 8px; }
+button { margin-right: 8px; padding: 6px 14px; }
+article { border: 1px solid #bbb; border-radius: 8px; padding: 12px; margin-top: 12px; }
