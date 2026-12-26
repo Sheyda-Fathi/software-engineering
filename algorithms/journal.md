@@ -48,3 +48,5 @@
 | 44 | min_remove_to_make_valid | stack | stack of '(' indices, set of indices to remove | O(n) | O(n) | unmatched ')' marked immediately; leftover '(' marked at the end; join unmarked chars |
 | 45 | permutations | backtracking | try each unused element, recurse, undo | O(n · n!) | O(n · n!) | copy current on append; reset used[i] after the recursive call |
 | 46 | hanoi | recursion | move n-1 to spare, move largest, move n-1 to target | O(2^n) | O(n) | base case n == 0; use extend (not append) for the sub-results |
+| 47 | kth_largest | heap | min-heap of size k; pop smallest when size > k | O(n log k) | O(k) | root is the k-th largest; sorted version is O(n log n) |
+| 48 | search_rotated | search | binary search: one half is always sorted, pick it | O(log n) | O(1) | use `<=` for the sorted-half check; check nums[mid] == target first |
