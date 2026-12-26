@@ -1,5 +1,6 @@
 from fastapi import Depends, FastAPI, HTTPException
 import fastapi
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
@@ -10,6 +11,13 @@ from app.schemas import NoteData, NoteOut, UserCreate
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="Fullstack Notes App", description="A simple notes application built with FastAPI and React", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/health")
 def health():
