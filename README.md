@@ -13,6 +13,7 @@ Every project lives in its own folder and is built with a feature-branch and pul
 | 4 | [library-database](library-database/) | SQLite database for a library: schema, queries, indexes, and safe Python access |
 | 5 | [library-rest-api](library-rest-api/) | REST API for a library with FastAPI and SQLite: authentication, books, search, and loans |
 | 6 | [personal-website](personal-website/) | Responsive Persian resume website with HTML, CSS, JavaScript, and a light/dark theme ([live site](https://sheyda-fathi.github.io/software-engineering/)) |
+| 7 | [fullstack-notes-app](fullstack-notes-app/) | Notes app with FastAPI, JWT authentication, and React |
 
 ## Requirements
 
