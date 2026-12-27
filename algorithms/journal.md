@@ -50,3 +50,5 @@
 | 46 | hanoi | recursion | move n-1 to spare, move largest, move n-1 to target | O(2^n) | O(n) | base case n == 0; use extend (not append) for the sub-results |
 | 47 | kth_largest | heap | min-heap of size k; pop smallest when size > k | O(n log k) | O(k) | root is the k-th largest; sorted version is O(n log n) |
 | 48 | search_rotated | search | binary search: one half is always sorted, pick it | O(log n) | O(1) | use `<=` for the sorted-half check; check nums[mid] == target first |
+| 49 | connected_components | graph | DFS from each unvisited node, count components | O(V + E) | O(V) | loop over all nodes, not just one; each DFS marks a whole component |
+| 50 | shortest_path | graph | BFS level by level with (node, dist) in the queue | O(V + E) | O(V) | BFS gives shortest in unweighted graphs; check neighbor == goal before visited |
